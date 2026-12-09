@@ -75,9 +75,9 @@ oc patch installplan \
 			grep "$COMMUNITY_OPERATOR_NAME" |
 			cut -f 1 -d ' '
 	)" || {
-	printf >&2 'Unable to approve the installation plan.\n'
-	exit 1
-}
+		printf >&2 'Unable to approve the installation plan.\n'
+		exit 1
+	}
 sleep 30
 oc wait \
 	--for=jsonpath=\{.status.phase\}=Succeeded \
@@ -85,10 +85,10 @@ oc wait \
 	--namespace "$CERTSUITE_EXAMPLE_NAMESPACE" \
 	--selector=operators.coreos.com/hazelcast-platform-operator."${CERTSUITE_EXAMPLE_NAMESPACE}" \
 	--timeout=600s || {
-	printf >&2 'Timed out waiting for the operator to succeed.\n'
-	oc get csv --namespace "$CERTSUITE_EXAMPLE_NAMESPACE"
-	exit 1
-}
+		printf >&2 'Timed out waiting for the operator to succeed.\n'
+		oc get csv --namespace "$CERTSUITE_EXAMPLE_NAMESPACE"
+		exit 1
+	}
 sleep 30
 oc get csv --namespace "$CERTSUITE_EXAMPLE_NAMESPACE"
 
